@@ -1,6 +1,6 @@
 import { getBooksWithPosts, getPublishedPosts } from "../lib/db";
 import DonateButton from "../components/DonateButton";
-import ConstructionNotice from "../components/ConstructionNotice";
+import BookCover from "../components/BookCover";
 
 export const dynamic = "force-dynamic";
 
@@ -10,30 +10,6 @@ function formatDate(value) {
     month: "long",
     year: "numeric",
   });
-}
-
-function PostCard({ post }) {
-  return (
-    <div className="card">
-      <div className="date">
-        {formatDate(post.created_at)}
-        {post.complete === false && " · em construção 🚧"}
-      </div>
-      <div className="title-row">
-        <h2>
-          <a href={`/texto/${post.slug}`} style={{ color: "inherit" }}>
-            {post.title}
-          </a>
-        </h2>
-        <DonateButton />
-      </div>
-      <p style={{ marginTop: 8 }}>
-        <a href={`/texto/${post.slug}`} style={{ color: "inherit" }}>
-          {post.excerpt || post.content.slice(0, 180) + "…"}
-        </a>
-      </p>
-    </div>
-  );
 }
 
 export default async function Home() {
@@ -47,36 +23,46 @@ export default async function Home() {
         <div className="kicker">Diário de Ricardo Schmitt</div>
         <h1>Tradutor de Vidas</h1>
         <p>“Levante sua cabeça e olhe para frente.”</p>
+        <p className="muted" style={{ marginTop: 14, fontStyle: "normal", fontSize: 16 }}>
+          Escolha um livro da estante e abra — os textos estão lá dentro.
+        </p>
       </header>
 
       {!hasContent && <p className="muted">Nenhum texto publicado ainda.</p>}
 
-      {books.map((book) => (
-        <section key={book.id} className="book-section">
-          <div className="title-row">
-            <h2 className="book-title">
-              <a href={`/livro/${book.slug}`} style={{ color: "inherit" }}>
-                📖 {book.title}
-              </a>
-            </h2>
-            <DonateButton />
+      <div className="shelf">
+        {books.map((book) => (
+          <div key={book.id}>
+            <a className="shelf-item" href={`/livro/${book.slug}`} aria-label={`Abrir o livro ${book.title}`}>
+              <BookCover book={book} />
+            </a>
+            <div className="shelf-caption">
+              <DonateButton />
+              <p className="muted">
+                {book.posts.length} {book.posts.length === 1 ? "texto" : "textos"}
+                {book.status !== "completo" ? " · em construção 🚧" : " · livro completo"}
+              </p>
+            </div>
           </div>
-          {book.description && <p className="muted">{book.description}</p>}
-          {book.status !== "completo" && <ConstructionNotice what="Este livro" />}
-          {book.posts.length === 0 && (
-            <p className="muted">Os contos deste livro estão a caminho.</p>
-          )}
-          {book.posts.map((post) => (
-            <PostCard key={post.id} post={post} />
-          ))}
-        </section>
-      ))}
+        ))}
+      </div>
 
       {loose.length > 0 && (
         <section className="book-section">
           <h2 className="book-title">Textos avulsos</h2>
           {loose.map((post) => (
-            <PostCard key={post.id} post={post} />
+            <div className="card" key={post.id}>
+              <div className="date">{formatDate(post.created_at)}</div>
+              <div className="title-row">
+                <h2>
+                  <a href={`/texto/${post.slug}`} style={{ color: "inherit" }}>
+                    {post.title}
+                  </a>
+                </h2>
+                <DonateButton />
+              </div>
+              <p style={{ marginTop: 8 }}>{post.excerpt || post.content.slice(0, 180) + "…"}</p>
+            </div>
           ))}
         </section>
       )}
