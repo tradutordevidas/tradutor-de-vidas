@@ -3,6 +3,7 @@ import { getPostBySlug, getApprovedContributions } from "../../../lib/db";
 import DonateButton from "../../../components/DonateButton";
 import ConstructionNotice from "../../../components/ConstructionNotice";
 import ContributeForm from "../../../components/ContributeForm";
+import BookReader from "../../../components/BookReader";
 
 export const dynamic = "force-dynamic";
 
@@ -46,7 +47,12 @@ export default async function TextoPage({ params }) {
         })}
       </div>
       {underConstruction && <ConstructionNotice what="Este texto" />}
-      <div className="body">{post.content}</div>
+      <BookReader
+        title={post.title}
+        content={post.content}
+        bookSlug={post.book_slug}
+        bookTitle={post.book_title}
+      />
       <p className="signature">— Ricardo A. Schmitt</p>
 
       {contributions.length > 0 && (

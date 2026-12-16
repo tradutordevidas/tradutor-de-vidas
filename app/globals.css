@@ -117,3 +117,86 @@ th { color: var(--muted); font-weight: 600; }
 }
 .contribute-form h2 { font-family: Georgia, serif; font-weight: 500; margin-top: 0; }
 .contribute-form textarea { min-height: 200px; }
+
+/* Modo livro: página esquerda ilustrada à mão, direita com o texto, virada animada */
+.book-toggle { text-align: right; margin: 14px 0; }
+.book-toggle button { padding: 8px 14px; font-size: 14px; }
+.book-spread {
+  position: relative; display: flex; perspective: 1800px;
+  filter: drop-shadow(0 24px 34px rgba(0,0,0,.55));
+  margin: 10px 0 18px;
+}
+.book-page {
+  flex: 1 1 50%; min-height: 520px; position: relative;
+  background:
+    radial-gradient(120% 90% at 50% 0%, #fbf3df 0%, #f6ecd7 55%, #ecdcba 100%);
+  color: #33291d; padding: 34px 36px 48px;
+}
+.book-left {
+  border-radius: 10px 2px 2px 10px;
+  box-shadow: inset -34px 0 44px -30px rgba(90,64,32,.55);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center;
+}
+.book-right {
+  border-radius: 2px 10px 10px 2px;
+  box-shadow: inset 34px 0 44px -30px rgba(90,64,32,.55);
+  cursor: pointer;
+}
+.book-sketch { width: min(78%, 300px); height: auto; opacity: .92; }
+.book-hand-title {
+  font-family: "Segoe Script", "Bradley Hand", "Comic Sans MS", cursive;
+  font-size: 26px; color: #4a3826; margin: 14px 0 4px; transform: rotate(-1.2deg);
+}
+.book-hand-book {
+  font-family: "Segoe Script", "Bradley Hand", cursive;
+  font-size: 15px; color: #8a6f4d; margin: 0; transform: rotate(-.6deg);
+}
+.book-text { white-space: pre-wrap; line-height: 1.85; font-size: 17.5px; }
+.book-pagenum {
+  position: absolute; bottom: 16px; font-size: 13px; color: #9a8468;
+  font-family: system-ui, sans-serif;
+}
+.book-left .book-pagenum { left: 22px; }
+.book-right .book-pagenum { right: 22px; }
+.book-leaf {
+  position: absolute; top: 0; bottom: 0; width: 50%;
+  transform-style: preserve-3d; z-index: 3; pointer-events: none;
+}
+.leaf-next { left: 50%; transform-origin: left center; animation: flip-next .72s ease-in-out forwards; }
+.leaf-prev { left: 0; transform-origin: right center; animation: flip-prev .72s ease-in-out forwards; }
+.leaf-face {
+  position: absolute; inset: 0; padding: 34px 36px 48px; overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 0%, #fbf3df 0%, #f6ecd7 55%, #ecdcba 100%);
+  color: #33291d; backface-visibility: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.leaf-front { border-radius: 2px 10px 10px 2px; align-items: stretch; justify-content: flex-start; }
+.leaf-back { transform: rotateY(180deg); border-radius: 10px 2px 2px 10px; }
+@keyframes flip-next {
+  0% { transform: rotateY(0deg); }
+  55% { transform: rotateY(-102deg); }
+  100% { transform: rotateY(-180deg); }
+}
+@keyframes flip-prev {
+  0% { transform: rotateY(0deg); }
+  55% { transform: rotateY(102deg); }
+  100% { transform: rotateY(180deg); }
+}
+.book-controls {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  font-family: system-ui, sans-serif; font-size: 14px; color: var(--muted);
+}
+.book-controls button { padding: 9px 16px; }
+.book-controls button:disabled { opacity: .4; cursor: default; }
+@media (max-width: 720px) {
+  .book-spread { flex-direction: column; }
+  .book-page { min-height: 0; }
+  .book-left { border-radius: 10px 10px 2px 2px; box-shadow: inset 0 -30px 40px -30px rgba(90,64,32,.55); padding: 22px; }
+  .book-right { border-radius: 2px 2px 10px 10px; box-shadow: inset 0 30px 40px -30px rgba(90,64,32,.55); }
+  .book-sketch { width: min(62%, 220px); }
+  .book-leaf { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .book-leaf { animation-duration: .01s; }
+}
