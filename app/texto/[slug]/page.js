@@ -5,7 +5,7 @@ import ConstructionNotice from "../../../components/ConstructionNotice";
 import ContributeForm from "../../../components/ContributeForm";
 import BookReader from "../../../components/BookReader";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300; // cache público; o admin invalida ao editar
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;

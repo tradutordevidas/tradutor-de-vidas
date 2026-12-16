@@ -1,7 +1,7 @@
 import { getBooksWithPosts, getPublishedPosts } from "../lib/db";
 import { siteUrl } from "../lib/site";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300; // cache público; o admin invalida ao editar
 
 // Mapa do site para o Google encontrar cada livro e cada texto.
 export default async function sitemap() {

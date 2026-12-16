@@ -2,7 +2,7 @@ import { getBooksWithPosts, getPublishedPosts } from "../lib/db";
 import DonateButton from "../components/DonateButton";
 import BookCover from "../components/BookCover";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300; // cache público; o admin invalida ao editar
 
 function formatDate(value) {
   return new Date(value).toLocaleDateString("pt-BR", {
@@ -61,7 +61,7 @@ export default async function Home() {
                 </h2>
                 <DonateButton />
               </div>
-              <p style={{ marginTop: 8 }}>{post.excerpt || post.content.slice(0, 180) + "…"}</p>
+              <p style={{ marginTop: 8 }}>{post.excerpt || (post.content_preview || post.content || "").slice(0, 180) + "…"}</p>
             </div>
           ))}
         </section>

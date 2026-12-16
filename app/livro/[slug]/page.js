@@ -4,7 +4,7 @@ import DonateButton from "../../../components/DonateButton";
 import ConstructionNotice from "../../../components/ConstructionNotice";
 import ContributeForm from "../../../components/ContributeForm";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300; // cache público; o admin invalida ao editar
 
 export default async function LivroPage({ params }) {
   const { slug } = await params;
@@ -41,7 +41,7 @@ export default async function LivroPage({ params }) {
             <DonateButton />
           </div>
           <p style={{ marginTop: 8 }}>
-            {post.excerpt || post.content.slice(0, 180) + "…"}
+            {post.excerpt || (post.content_preview || post.content || "").slice(0, 180) + "…"}
           </p>
         </div>
       ))}

@@ -1,6 +1,15 @@
 import { NextResponse } from "next/server";
 import { hasDatabase, query, slugify } from "../../../lib/db";
 import { isAdmin } from "../../../lib/auth";
+import { revalidatePath } from "next/cache";
+import {
+  badRequest,
+  crossSiteBlocked,
+  dbErrorResponse,
+  forbidden,
+  optString,
+  readJson,
+} from "../../../lib/security";
 
 export async function GET() {
   if (!(await isAdmin())) return NextResponse.json({ error: "Não autorizado." }, { status: 401 });
@@ -10,10 +19,16 @@ export async function GET() {
 }
 
 export async function POST(request) {
+  if (crossSiteBlocked(request)) return forbidden();
   if (!(await isAdmin())) return NextResponse.json({ error: "Não autorizado." }, { status: 401 });
   if (!hasDatabase()) return NextResponse.json({ error: "Banco de dados não conectado." }, { status: 503 });
-  const { title, description, status, sort_order } = await request.json().catch(() => ({}));
-  if (!title?.trim()) return NextResponse.json({ error: "Título é obrigatório." }, { status: 400 });
+  const { body, response } = await readJson(request, 16384);
+  if (response) return response;
+  const { title, description, status, sort_order } = body;
+  if (typeof title !== "string" || !title.trim() || title.length > 300 || optString(description, 2000) === null) {
+    return badRequest("Título é obrigatório.");
+  }
+  try {
   let slug = slugify(title);
   const existing = await query("SELECT slug FROM books WHERE slug LIKE $1", [slug + "%"]);
   const taken = new Set(existing.rows.map((r) => r.slug));
@@ -28,10 +43,14 @@ export async function POST(request) {
     [
       title.trim(),
       slug,
-      description?.trim() || "",
+      (description || "").trim(),
       status === "completo" ? "completo" : "em_construcao",
       Number(sort_order) || 0,
     ]
   );
+  revalidatePath("/", "layout");
   return NextResponse.json({ book: rows[0] });
+  } catch (error) {
+    return dbErrorResponse(error);
+  }
 }

@@ -44,9 +44,26 @@ Site próprio para publicar textos, pronto para a Vercel:
 
 - Visitante não edita: as rotas de salvar/apagar conferem sua sessão no
   servidor. Esconder botão não é a proteção; a conferência é no servidor.
-- Sua senha fica só nas variáveis da Vercel, nunca no código.
+- Sua senha fica só nas variáveis da Vercel, nunca no código. Use uma
+  **frase-senha longa e única** (4+ palavras) — ela é a chave de tudo.
+- `ADMIN_SECRET` precisa ter **32+ caracteres aleatórios** (ex.:
+  `openssl rand -hex 32`); com menos que isso o login nem funciona.
+- **Tentativa e erro tem limite**: 10 senhas erradas por IP em 15 minutos
+  (e 50 no total por hora) bloqueiam novas tentativas, com espera cada vez
+  maior. Enviar páginas também tem limite (3 por hora por pessoa) e teto
+  de páginas aguardando leitura.
+- Sua sessão dura **3 dias**. **Suspeitou de invasão ou vazamento?** Troque
+  `ADMIN_PASSWORD` e `ADMIN_SECRET` na Vercel e faça redeploy: isso
+  invalida todas as sessões abertas na hora. Trocar só o `SESSION_VERSION`
+  também desloga todo mundo, sem mudar a senha.
 - O IP do visitante não é guardado em texto puro: guardamos um código
   embaralhado que muda todo dia, só para estimar visitantes diferentes.
+  Coordenadas são arredondadas (cidade, nunca ponto exato) e os registros
+  de acesso são apagados depois de 90 dias.
+- Banco: use a connection string do Neon **com pooler** (host com
+  `-pooler`). A conexão já verifica o certificado do banco
+  (`sslmode=verify-full`); se um dia trocar de provedor e a conexão
+  falhar por certificado, confira a `DATABASE_URL` antes de afrouxar isso.
 - Use um endereço Bitcoin só para doações, separado do resto, e confira
   sempre a rede (Bitcoin de verdade, não outra moeda com nome parecido).
 

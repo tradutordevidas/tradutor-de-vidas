@@ -1,6 +1,15 @@
 import { NextResponse } from "next/server";
 import { hasDatabase, query, slugify } from "../../../lib/db";
 import { isAdmin } from "../../../lib/auth";
+import { revalidatePath } from "next/cache";
+import {
+  badRequest,
+  crossSiteBlocked,
+  dbErrorResponse,
+  forbidden,
+  optString,
+  readJson,
+} from "../../../lib/security";
 
 async function guard() {
   if (!(await isAdmin())) {
@@ -25,12 +34,21 @@ export async function GET() {
 }
 
 export async function POST(request) {
+  if (crossSiteBlocked(request)) return forbidden();
   const blocked = await guard();
   if (blocked) return blocked;
-  const { title, excerpt, content, published, book_id, chapter_order, complete } = await request.json().catch(() => ({}));
-  if (!title?.trim() || !content?.trim()) {
-    return NextResponse.json({ error: "Título e texto são obrigatórios." }, { status: 400 });
+  const { body, response } = await readJson(request, 1048576);
+  if (response) return response;
+  const { title, excerpt, content, published, book_id, chapter_order, complete } = body;
+  if (
+    typeof title !== "string" || !title.trim() || title.length > 300 ||
+    typeof content !== "string" || !content.trim() || content.length > 200000 ||
+    optString(excerpt, 1000) === null ||
+    (book_id !== null && book_id !== undefined && !Number.isInteger(book_id))
+  ) {
+    return badRequest("Título e texto são obrigatórios (verifique os tamanhos).");
   }
+  try {
   let slug = slugify(title);
   const existing = await query("SELECT slug FROM posts WHERE slug LIKE $1", [slug + "%"]);
   const taken = new Set(existing.rows.map((r) => r.slug));
@@ -43,7 +61,11 @@ export async function POST(request) {
     `INSERT INTO posts (title, slug, excerpt, content, published, book_id, chapter_order, complete)
      VALUES ($1,$2,$3,$4,$5,$6,$7,$8)
      RETURNING id, title, slug, excerpt, content, published, book_id, chapter_order, complete, created_at`,
-    [title.trim(), slug, excerpt?.trim() || "", content, Boolean(published), book_id || null, Number(chapter_order) || 0, complete !== false]
+    [title.trim(), slug, (excerpt || "").trim(), content, Boolean(published), book_id || null, Number(chapter_order) || 0, complete !== false]
   );
+  revalidatePath("/", "layout");
   return NextResponse.json({ post: rows[0] });
+  } catch (error) {
+    return dbErrorResponse(error);
+  }
 }
