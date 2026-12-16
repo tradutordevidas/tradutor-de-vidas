@@ -258,3 +258,12 @@ th { color: var(--muted); font-weight: 600; }
   .shelf { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 26px 18px; }
   .book-cover { transform: rotateY(-5deg); }
 }
+
+/* Virada de página no celular: a folha 3D some, o texto desliza */
+@keyframes page-in {
+  from { opacity: 0; transform: translateX(26px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.page-in { animation: page-in .38s ease-out; }
+.book-controls { flex-wrap: wrap; }
+.book-controls span { white-space: nowrap; }
