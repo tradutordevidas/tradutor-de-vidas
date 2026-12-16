@@ -1,0 +1,119 @@
+:root {
+  --bg: #12100e;
+  --surface: #1c1915;
+  --text: #f2ead9;
+  --muted: #b8ab90;
+  --accent: #d9a441;
+  --border: #37312a;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: radial-gradient(1100px 500px at 50% -120px, #2b2113, var(--bg));
+  color: var(--text);
+  font-family: Georgia, "Times New Roman", serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { width: min(760px, 92vw); margin: 0 auto; padding: 56px 0 72px; flex: 1; }
+.wrap-wide { width: min(1020px, 94vw); }
+.hero { text-align: center; padding: 40px 0 34px; }
+.hero .kicker { letter-spacing: .35em; text-transform: uppercase; font-size: 12px; color: var(--accent); font-family: system-ui, sans-serif; }
+.hero h1 { font-size: clamp(42px, 8vw, 72px); margin: 14px 0 8px; font-weight: 500; }
+.hero p { color: var(--muted); font-style: italic; font-size: 19px; margin: 0; }
+.card {
+  display: block; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 16px; padding: 26px 28px; margin: 18px 0; color: var(--text);
+}
+.card:hover { border-color: var(--accent); text-decoration: none; }
+.card h2 { margin: 0 0 8px; font-size: 28px; font-weight: 500; }
+.card p { color: var(--muted); margin: 0; line-height: 1.6; }
+.date { font-family: system-ui, sans-serif; font-size: 13px; color: var(--accent); letter-spacing: .08em; text-transform: uppercase; }
+.article h1 { font-size: clamp(34px, 6vw, 54px); font-weight: 500; line-height: 1.15; }
+.article .body { font-size: 20px; line-height: 1.85; white-space: pre-wrap; margin-top: 34px; }
+.signature { margin-top: 40px; color: var(--muted); font-style: italic; }
+.footer {
+  width: min(1020px, 94vw); margin: 0 auto; padding: 22px 0 30px;
+  border-top: 1px solid var(--border); color: var(--muted);
+  display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  font-family: system-ui, sans-serif; font-size: 14px;
+}
+/* Admin / formulários */
+.panel { font-family: system-ui, sans-serif; }
+.panel h1 { font-family: Georgia, serif; font-weight: 500; }
+label { display: block; margin: 16px 0 6px; color: var(--muted); font-size: 14px; }
+input, textarea, select {
+  width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border);
+  background: #171410; color: var(--text); font-size: 16px; font-family: inherit;
+}
+textarea { min-height: 280px; line-height: 1.6; }
+button, .btn {
+  background: var(--accent); color: #1c1503; border: 0; border-radius: 10px;
+  padding: 12px 20px; font-size: 15px; font-weight: 650; cursor: pointer;
+  font-family: system-ui, sans-serif; display: inline-block;
+}
+button.secondary, .btn.secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
+button.danger { background: transparent; color: #ff9a8a; border: 1px solid #6b352c; }
+.row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 18px; }
+.tabs { display: flex; gap: 10px; margin: 22px 0; }
+.tabs button { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+.tabs button.active { background: var(--accent); color: #1c1503; border-color: var(--accent); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin: 18px 0; }
+.stat { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+.stat b { font-size: 32px; display: block; }
+.stat span { color: var(--muted); font-size: 14px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 12px 0 30px; }
+th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; }
+.notice { background: #2b2113; border: 1px solid var(--accent); border-radius: 12px; padding: 16px 18px; line-height: 1.6; }
+.error { color: #ff9a8a; }
+.muted { color: var(--muted); }
+.title-row { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.title-row h1, .title-row h2 { margin: 0; }
+.donate-pill {
+  background: transparent; color: var(--muted); border: 1px solid var(--border);
+  border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 500;
+  cursor: pointer; white-space: nowrap; transform: translateY(-2px);
+}
+.donate-pill:hover { color: var(--accent); border-color: var(--accent); }
+.donate-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,.65); z-index: 50;
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+}
+.donate-modal {
+  position: relative; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 18px; padding: 30px 28px; max-width: 440px; width: 100%;
+  text-align: center; font-family: system-ui, sans-serif;
+}
+.donate-modal h2 { font-family: Georgia, serif; font-weight: 500; margin: 0 0 8px; font-size: 28px; }
+.donate-modal p { color: var(--muted); line-height: 1.6; }
+.donate-options { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+.donate-options .btn, .donate-options button { width: 100%; text-align: center; }
+.donate-close {
+  position: absolute; top: 10px; right: 14px; background: transparent; border: 0;
+  color: var(--muted); font-size: 26px; padding: 4px 8px; cursor: pointer;
+}
+.donate-address { word-break: break-all; font-size: 12px; margin-top: 16px; }
+.book-section { margin-top: 52px; }
+.book-title { font-size: 34px; font-weight: 500; margin: 0; }
+.construction {
+  margin: 18px 0; background: #2b2113; border: 1px dashed var(--accent);
+  border-radius: 12px; padding: 14px 18px; line-height: 1.6;
+  font-family: system-ui, sans-serif; font-size: 15px;
+  display: flex; gap: 14px; align-items: center; justify-content: space-between; flex-wrap: wrap;
+}
+.contribute-cta {
+  margin-top: 52px; text-align: center; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 16px; padding: 26px;
+  font-family: system-ui, sans-serif;
+}
+.contribute-cta p { color: var(--muted); margin-top: 0; }
+.contribute-form {
+  margin-top: 52px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 16px; padding: 26px;
+}
+.contribute-form h2 { font-family: Georgia, serif; font-weight: 500; margin-top: 0; }
+.contribute-form textarea { min-height: 200px; }
